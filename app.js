@@ -85,13 +85,14 @@ function render(key) {
       <a class="photo-label" href="${trip.cover.source}" target="_blank" rel="noopener noreferrer">${trip.cover.caption} ↗</a>
     </section>
     <div class="stats" aria-label="行程概览">
-      <div><strong>3 天 2 晚</strong><span>当地连住</span></div>
+      <div><strong>3 天 2 晚</strong><span>4 位成人 · 2 间房</span></div>
       <div><strong>${trip.distance}</strong><span>单程参考</span></div>
       <div><strong>${trip.duration}</strong><span>含休息及补能</span></div>
     </div>
     <nav class="jump" aria-label="攻略目录">
       <a href="#${key}-day1">行程</a>
       <a href="#${key}-map">地图</a>
+      <a href="#${key}-stay">住宿</a>
       <a href="#${key}-charge">充电</a>
       <a href="#${key}-budget">预算</a>
     </nav>
@@ -122,9 +123,21 @@ function render(key) {
         ${external(drive(xiaogan, target), '高德返程', 'button secondary')}
       </div>
       <p class="muted">城际导航以孝感市槐荫公园为起点参考，发车时在高德改成实际位置。嵌入图加载较慢时，可用上方导航和各景点链接。</p>
-      <h3>停车与住宿</h3>
-      <p>${trip.parking[1]}${trip.hotel}</p>
+      <h3>景点停车</h3>
+      <p>${trip.parking[1]}</p>
       ${external(search(trip.parking[0], trip.city), '高德找停车场', 'text-link')}
+    </section>
+    <section class="padding section stay" id="${key}-stay" aria-labelledby="stay-title">
+      <div class="section-head"><h2 id="stay-title">住宿推荐</h2><span>12 月 22 日入住 · 24 日退房</span></div>
+      <h3>${trip.hotel.name}</h3>
+      <p>${trip.hotel.address}</p>
+      <p>${trip.hotel.detail}</p>
+      <div class="actions">
+        ${external(sources[trip.hotel.source][1], '官网查房', 'button')}
+        <a class="button secondary" href="tel:${trip.hotel.tel}">打给前台</a>
+        ${external(search(trip.hotel.name, trip.city), '高德找酒店', 'button secondary')}
+      </div>
+      <p class="muted">建议你们夫妻住大床、爸妈住双床，两间连住两晚。订前问能否安排同层安静房、两间共四份早餐，以及停车入口和进出方式。房价与余房以订房页面或前台确认为准。</p>
     </section>
     <section class="padding section charge" id="${key}-charge" aria-labelledby="charge-title">
       <div class="section-head"><h2 id="charge-title">高速补能</h2><span>小鹏 MONA M03</span></div>
@@ -138,7 +151,7 @@ function render(key) {
     <section class="padding section" id="${key}-budget" aria-labelledby="budget-title">
       <div class="section-head"><h2 id="budget-title">费用预留</h2><span>估算 · 人民币</span></div>
       <dl class="budget">${trip.budget.map(([term, estimate]) => `<div><dt>${term}</dt><dd>${estimate}</dd></div>`).join('')}</dl>
-      <p class="muted">高速及充电按单车往返估算，住宿按每间两晚，餐费按实际人数累计。实际收费以当日导航、充电和预订页面为准。</p>
+      <p class="muted">按 4 位成人、1 台车、2 间房住 2 晚估算。基础合计含往返高速、补能和 3 天餐费。加上两间房的两晚实价后，再计入停车、门票和自选消费。</p>
       <aside class="note"><h3>${trip.practical[0]}</h3><p>${trip.practical[1]}</p></aside>
     </section>
     <div class="padding">${listSources(trip)}</div>`;

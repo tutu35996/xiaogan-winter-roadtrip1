@@ -58,7 +58,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid #35674a; outline-off
 .stats strong { font-size: clamp(13px, 3.7vw, 18px); line-height: 1.4; letter-spacing: -.025em; }
 .stats span { color: var(--muted); font-size: 11px; }
 
-.jump { position: sticky; z-index: 2; top: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding-inline: var(--gutter); background: var(--paper); border-bottom: 1px solid var(--line); }
+.jump { position: sticky; z-index: 2; top: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding-inline: var(--gutter); background: var(--paper); border-bottom: 1px solid var(--line); }
 .jump a { min-height: 49px; display: grid; place-items: center; font-size: 14px; font-weight: 750; }
 .jump a:active, .day-links a:active { background: var(--green); }
 
@@ -102,6 +102,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid #35674a; outline-off
 .actions { display: flex; flex-wrap: wrap; gap: 9px; padding-block: 13px 8px; }
 .section p.muted { color: var(--muted); font-size: 12px; }
 .section > h3 { margin-top: 15px; }
+.stay > h3 { margin: 0 0 6px; font-size: 19px; }
+.stay > p + p { margin-top: 8px; }
 .charge-list li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; padding-block: 11px 0; border-top: 1px solid var(--line); }
 .label { font-size: 12px; color: var(--accent); font-weight: 750; }
 .budget { margin: 0 0 10px; }
